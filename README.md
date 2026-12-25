@@ -100,6 +100,7 @@ npm run preview
 - Gesamtsummen passen sich bei jeder Änderung automatisch an.
 - Ein Neuladen erhält den Spielstand im selben Browser.
 - Zurücksetzen löscht den Spielstand erst nach Bestätigung.
+- Die Seite passt in die sichtbare Höhe und benötigt keine Seiten-Scrollbar.
+- Summen und Zurücksetzen bleiben sichtbar; jede Punkteliste scrollt bei Bedarf unabhängig vertikal.
 - Auf schmalen Displays sind alle Spielerspalten vollständig gleichzeitig sichtbar; es gibt kein horizontales Scrollen.
 - Die statische App kann unter einem Repository-Unterpfad auf GitHub Pages laufen.
-

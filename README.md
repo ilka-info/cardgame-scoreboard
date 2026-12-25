@@ -39,7 +39,7 @@ Die Punkteingabe bleibt flexibel. Die App prüft keine Flip7-Spielregeln und leg
 
 ## Aktueller Stand
 
-Die Landingpage erfasst mindestens zwei Mitspielende und speichert ihre Namen lokal im Browser. Danach öffnet sich die Route `#/scoreboard` ohne Namen in der URL. Das Scoreboard zeigt ausschließlich diese Personen, mit eigenen Farben und zunächst leeren Punktelisten sowie einer Summe von 0. Die Punkteingabe folgt in Schritt 4.
+Das Scoreboard lädt die in `localStorage` gespeicherten Mitspielenden. Einzelne Punkte lassen sich über „+“ ergänzen und durch Anklicken eines Punktelabels ändern. Summen aktualisieren sich sofort; Namen und Punktelisten bleiben nach einem Neuladen erhalten. „Spiel zurücksetzen“ bietet an, nur Punkte zu löschen oder zur Landingpage mit vorausgefüllten Namen zu wechseln. Beim Start eines neuen Spiels werden die vorherigen Punktelisten geleert.
 
 ## Lokal starten
 
@@ -69,6 +69,7 @@ npm run preview
 - `src/App.vue` – Vue-Routen anzeigen
 - `src/router.ts` – Landingpage- und Scoreboard-Routen
 - `src/storage/playerNames.ts` – Namen in `localStorage` speichern und laden
+- `src/storage/scoreboardState.ts` – Punktelisten in `localStorage` speichern und laden
 - `src/views/SetupView.vue` – Eingabe der Mitspielenden-Namen
 - `src/views/ScoreboardView.vue` – Scoreboard mit den gespeicherten Namen
 - `src/main.ts` – Vue-App starten
@@ -92,14 +93,14 @@ npm run preview
 1. Repository und minimales App-Gerüst einrichten. **Erledigt**
 2. Responsive Oberfläche mit Beispielinhalten erstellen. **Erledigt**
 3. Landingpage zur Eingabe der Mitspielenden-Namen erstellen und Namen an das Scoreboard übergeben. **Erledigt**
-4. Scoreboard dynamisch mit den eingegebenen Namen laden. Funktionaliät des Werte Eintragens und Ergebisberechnung hinzufügen.
-5. Durch anklicken eines Werte der Tabelle (Möglichkeit haben diesen nachträglich zu ändern (Popup-Window))
-6. Zurücksetzen-Funktion mit Bestätigungsdialog (Popup-Window) ergänzen.
+4. Scoreboard dynamisch mit den eingegebenen Namen laden, Punkte ergänzen und Summen berechnen. **Erledigt**
+5. Punkte durch Anklicken im Dialog nachträglich ändern. **Erledigt**
+6. Zurücksetzen-Dialog mit Option für dieselben oder angepasste Mitspielende ergänzen. **Erledigt**
 7. GitHub Pages konfigurieren und veröffentlichen.
 
 ## Ergänzende Arbeitsschritte über den MVP hinaus
-1. Pop-up Window für den Gewinner: Hovern über die Überschrift und Spieler hat über 200 Punkte und am meisten Punkte. Erscheint ein Pop-up mit "Herzlichen Glückwunsch [Name]". Du hast allen Gemeinheiten getrotzt und dich zum/zur Sieger*in gekrönt!" Zusätzlich soll ein KOnfetti-Effekt ausgelöst werden. 
-2. 
+1. Pop-up Window für den Gewinner: Hovern über die Überschrift und Spieler hat über 200 Punkte und am meisten Punkte. Erscheint ein Pop-up mit "Herzlichen Glückwunsch [Name]". Du hast allen Gemeinheiten getrotzt und dich zum/zur Sieger*in gekrönt!" Zusätzlich soll ein KOnfetti-Effekt ausgelöst werden.
+2.
 
 ## Vorläufige Abnahmekriterien
 

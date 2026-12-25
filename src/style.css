@@ -171,6 +171,13 @@ h1 {
   line-height: 1;
 }
 
+.score-list > li {
+  display: flex;
+  width: 100%;
+  flex: 0 0 auto;
+  justify-content: center;
+}
+
 .score-chip--coral {
   background: #ffd5d8;
 }
@@ -185,6 +192,12 @@ h1 {
 
 .score-chip--amber {
   background: #ffebba;
+}
+
+.score-chip {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .add-score {
@@ -428,6 +441,7 @@ h1 {
   line-height: 1;
 }
 
+
 .remove-player-button:disabled {
   color: #a4aca7;
   cursor: default;
@@ -546,6 +560,44 @@ h1 {
   justify-content: flex-end;
   gap: 10px;
   margin-top: 4px;
+}
+
+.reset-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reset-choice {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px;
+  border: 1px solid #cbd2cd;
+  border-radius: 9px;
+  background: #fff;
+  color: #17231d;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.reset-choice:hover {
+  border-color: #7d9a85;
+  background: #f7faf7;
+}
+
+.reset-choice strong {
+  color: #205b37;
+  font-size: 0.95rem;
+}
+
+.reset-choice span {
+  color: #64736a;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .dialog-cancel-button,

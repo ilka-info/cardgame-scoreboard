@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { clearPlayerScores } from '../storage/scoreboardState'
-import { savePlayerNames } from '../storage/playerNames'
+import { loadPlayerNames, savePlayerNames } from '../storage/playerNames'
 
 type PlayerEntry = {
   id: number
@@ -10,11 +10,10 @@ type PlayerEntry = {
 }
 
 const router = useRouter()
-const players = ref<PlayerEntry[]>([
-  { id: 1, name: '' },
-  { id: 2, name: '' },
-])
-let nextId = 3
+const savedNames = loadPlayerNames()
+const initialNames = savedNames.length >= 2 ? savedNames : ['', '']
+const players = ref<PlayerEntry[]>(initialNames.map((name, index) => ({ id: index + 1, name })))
+let nextId = players.value.length + 1
 const validNames = computed(() => players.value.map(({ name }) => name.trim()).filter(Boolean))
 const canStart = computed(() => validNames.value.length >= 2)
 const errorMessage = ref('')

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { loadPlayerNames } from '../storage/playerNames'
-import { loadPlayerScores, savePlayerScores } from '../storage/scoreboardState'
+import { clearPlayerScores, loadPlayerScores, savePlayerScores } from '../storage/scoreboardState'
 
 type PlayerColor = 'coral' | 'teal' | 'violet' | 'amber'
 type Player = {
@@ -11,6 +12,7 @@ type Player = {
   scores: number[]
 }
 
+const router = useRouter()
 const playerColors: PlayerColor[] = ['coral', 'teal', 'violet', 'amber']
 const names = loadPlayerNames()
 const savedScores = loadPlayerScores(names)
@@ -22,10 +24,19 @@ const players = ref<Player[]>(names.map((name, index) => ({
 })))
 const pageDescription = `Flip7 Scoreboard. Mitspielende: ${players.value.map(({ name }) => name).join(', ')}.`
 const scoreDialog = ref<HTMLDialogElement | null>(null)
+const resetDialog = ref<HTMLDialogElement | null>(null)
 const activePlayerId = ref<string | null>(null)
+const activeScoreIndex = ref<number | null>(null)
 const scoreDraft = ref('')
 const dialogError = ref('')
+const resetError = ref('')
 const activePlayer = computed(() => players.value.find(({ id }) => id === activePlayerId.value) ?? null)
+const scoreDialogTitle = computed(() => {
+  if (!activePlayer.value) return 'Punkte eintragen'
+  return activeScoreIndex.value === null
+    ? `Punkte für ${activePlayer.value.name}`
+    : `Punkt von ${activePlayer.value.name} ändern`
+})
 const hasPositiveScore = computed(() => players.value.some((player) => total(player) > 0))
 const leadingScore = computed(() => Math.max(...players.value.map(total)))
 
@@ -33,9 +44,10 @@ function total(player: Player) {
   return player.scores.reduce((sum, score) => sum + score, 0)
 }
 
-async function openAddScore(player: Player) {
+async function openScoreDialog(player: Player, scoreIndex: number | null = null) {
   activePlayerId.value = player.id
-  scoreDraft.value = ''
+  activeScoreIndex.value = scoreIndex
+  scoreDraft.value = scoreIndex === null ? '' : String(player.scores[scoreIndex])
   dialogError.value = ''
   await nextTick()
   scoreDialog.value?.showModal()
@@ -45,34 +57,80 @@ function closeScoreDialog() {
   if (scoreDialog.value?.open) {
     scoreDialog.value.close()
   } else {
-    activePlayerId.value = null
+    resetScoreDialogState()
   }
 }
 
-function resetDialogState() {
+function resetScoreDialogState() {
   activePlayerId.value = null
+  activeScoreIndex.value = null
   scoreDraft.value = ''
   dialogError.value = ''
 }
 
-function addScore() {
+function saveScore() {
   const player = activePlayer.value
   const score = Number(scoreDraft.value)
+  const scoreIndex = activeScoreIndex.value
 
   if (!player || scoreDraft.value === '' || !Number.isFinite(score) || !Number.isInteger(score)) {
     dialogError.value = 'Bitte gib eine ganze Zahl ein.'
     return
   }
 
-  player.scores.push(score)
+  const previousScore = scoreIndex === null ? undefined : player.scores[scoreIndex]
+  if (scoreIndex === null) {
+    player.scores.push(score)
+  } else if (previousScore !== undefined) {
+    player.scores[scoreIndex] = score
+  } else {
+    dialogError.value = 'Dieser Punkt konnte nicht gefunden werden.'
+    return
+  }
+
   const currentScores = players.value.map(({ scores }) => scores)
   if (!savePlayerScores(names, currentScores)) {
-    player.scores.pop()
+    if (scoreIndex === null) {
+      player.scores.pop()
+    } else if (previousScore !== undefined) {
+      player.scores[scoreIndex] = previousScore
+    }
     dialogError.value = 'Der Punktestand konnte nicht im Browser gespeichert werden.'
     return
   }
 
   scoreDialog.value?.close()
+}
+
+async function openResetDialog() {
+  resetError.value = ''
+  await nextTick()
+  resetDialog.value?.showModal()
+}
+
+function closeResetDialog() {
+  if (resetDialog.value?.open) {
+    resetDialog.value.close()
+  } else {
+    resetError.value = ''
+  }
+}
+
+function clearScoresForSamePlayers() {
+  if (!clearPlayerScores()) {
+    resetError.value = 'Der Punktestand konnte nicht im Browser gelöscht werden.'
+    return
+  }
+
+  players.value.forEach((player) => {
+    player.scores = []
+  })
+  resetDialog.value?.close()
+}
+
+function adjustPlayers() {
+  closeResetDialog()
+  void router.push({ name: 'setup' })
 }
 </script>
 
@@ -105,13 +163,17 @@ function addScore() {
             <td v-for="player in players" :key="player.id">
               <div class="score-cell">
                 <ul class="score-list" :aria-label="`Punkte von ${player.name}`">
-                  <li
-                    v-for="(score, index) in player.scores"
-                    :key="`${player.id}-${index}`"
-                    class="score-chip"
-                    :class="`score-chip--${player.color}`"
-                  >
-                    {{ score }}
+                  <li v-for="(score, index) in player.scores" :key="`${player.id}-${index}`">
+                    <button
+                      class="score-chip"
+                      type="button"
+                      :class="`score-chip--${player.color}`"
+                      :aria-label="`${score} Punkte von ${player.name} ändern`"
+                      title="Punktwert ändern"
+                      @click="openScoreDialog(player, index)"
+                    >
+                      {{ score }}
+                    </button>
                   </li>
                 </ul>
                 <button
@@ -119,7 +181,7 @@ function addScore() {
                   type="button"
                   :aria-label="`Punkt für ${player.name} hinzufügen`"
                   title="Punkt hinzufügen"
-                  @click="openAddScore(player)"
+                  @click="openScoreDialog(player)"
                 >
                   +
                 </button>
@@ -144,7 +206,7 @@ function addScore() {
     </div>
 
     <div class="actions">
-      <button class="reset-button" type="button" disabled title="Kommt in einem späteren Schritt">
+      <button class="reset-button" type="button" @click="openResetDialog">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 10a8 8 0 1 1 .8 5.2M4 4v6h6" />
         </svg>
@@ -156,11 +218,11 @@ function addScore() {
       ref="scoreDialog"
       class="score-dialog"
       aria-labelledby="score-dialog-title"
-      @close="resetDialogState"
+      @close="resetScoreDialogState"
       @cancel.prevent="closeScoreDialog"
     >
-      <form class="score-dialog-form" @submit.prevent="addScore">
-        <h2 id="score-dialog-title">Punkte für {{ activePlayer?.name }}</h2>
+      <form class="score-dialog-form" @submit.prevent="saveScore">
+        <h2 id="score-dialog-title">{{ scoreDialogTitle }}</h2>
         <label for="score-value">Punktewert</label>
         <input
           id="score-value"
@@ -175,9 +237,37 @@ function addScore() {
         <p v-if="dialogError" class="form-error" role="alert">{{ dialogError }}</p>
         <div class="score-dialog-actions">
           <button class="dialog-cancel-button" type="button" @click="closeScoreDialog">Abbrechen</button>
-          <button class="dialog-save-button" type="submit">Eintragen</button>
+          <button class="dialog-save-button" type="submit">
+            {{ activeScoreIndex === null ? 'Eintragen' : 'Änderung speichern' }}
+          </button>
         </div>
       </form>
+    </dialog>
+
+    <dialog
+      ref="resetDialog"
+      class="score-dialog reset-dialog"
+      aria-labelledby="reset-dialog-title"
+      @close="resetError = ''"
+      @cancel.prevent="closeResetDialog"
+    >
+      <div class="score-dialog-form">
+        <h2 id="reset-dialog-title">Wie möchtest du weiterspielen?</h2>
+        <div class="reset-choices">
+          <button class="reset-choice" type="button" @click="clearScoresForSamePlayers">
+            <strong>Mit denselben Personen weiterspielen</strong>
+            <span>Nur die Punktelisten leeren und mit diesen Namen neu starten.</span>
+          </button>
+          <button class="reset-choice" type="button" @click="adjustPlayers">
+            <strong>Mitspielende anpassen</strong>
+            <span>Zur Namenliste wechseln. Namen und Punktestand bleiben bis zum Start eines neuen Spiels gespeichert.</span>
+          </button>
+        </div>
+        <p v-if="resetError" class="form-error" role="alert">{{ resetError }}</p>
+        <div class="score-dialog-actions">
+          <button class="dialog-cancel-button" type="button" @click="closeResetDialog">Abbrechen</button>
+        </div>
+      </div>
     </dialog>
   </main>
 </template>

@@ -97,6 +97,10 @@ npm run preview
 6. Zurücksetzen-Funktion mit Bestätigungsdialog (Popup-Window) ergänzen.
 7. GitHub Pages konfigurieren und veröffentlichen.
 
+## Ergänzende Arbeitsschritte über den MVP hinaus
+1. Pop-up Window für den Gewinner: Hovern über die Überschrift und Spieler hat über 200 Punkte und am meisten Punkte. Erscheint ein Pop-up mit "Herzlichen Glückwunsch [Name]". Du hast allen Gemeinheiten getrotzt und dich zum/zur Sieger*in gekrönt!" Zusätzlich soll ein KOnfetti-Effekt ausgelöst werden. 
+2. 
+
 ## Vorläufige Abnahmekriterien
 
 - Die App lässt sich lokal starten.

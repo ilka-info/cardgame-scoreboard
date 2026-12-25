@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { clearPlayerScores } from '../storage/scoreboardState'
 import { savePlayerNames } from '../storage/playerNames'
 
 type PlayerEntry = {
@@ -39,6 +40,11 @@ function startGame() {
 
   if (!savePlayerNames(names)) {
     errorMessage.value = 'Die Namen konnten in diesem Browser nicht gespeichert werden.'
+    return
+  }
+
+  if (!clearPlayerScores()) {
+    errorMessage.value = 'Der alte Spielstand konnte nicht zurückgesetzt werden.'
     return
   }
 

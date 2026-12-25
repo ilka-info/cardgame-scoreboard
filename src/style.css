@@ -487,3 +487,90 @@ h1 {
     gap: 12px;
   }
 }
+.score-dialog {
+  width: min(calc(100vw - 32px), 420px);
+  padding: 0;
+  border: 1px solid #d6d9d7;
+  border-radius: 14px;
+  background: #fff;
+  color: #17231d;
+  box-shadow: 0 16px 48px rgb(22 35 29 / 18%);
+}
+
+.score-dialog::backdrop {
+  background: rgb(18 28 21 / 42%);
+}
+
+.score-dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+}
+
+.score-dialog-form h2 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.score-dialog-form label {
+  margin-bottom: -8px;
+  color: #34473b;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.score-dialog-form input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #cbd2cd;
+  border-radius: 8px;
+  background: #fff;
+  color: #17231d;
+  font: inherit;
+  font-size: 1.1rem;
+}
+
+.score-dialog-form input:focus-visible {
+  outline: 3px solid rgb(34 183 167 / 30%);
+  outline-offset: 1px;
+  border-color: #158a7c;
+}
+
+.score-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.dialog-cancel-button,
+.dialog-save-button {
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+}
+
+.dialog-cancel-button {
+  border: 1px solid #aebdb2;
+  background: #fff;
+  color: #205b37;
+}
+
+.dialog-save-button {
+  border: 1px solid #1d5e36;
+  background: #1d5e36;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .score-dialog-form {
+    padding: 18px;
+  }
+}

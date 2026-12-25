@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { loadPlayerNames } from '../storage/playerNames'
+import { loadPlayerScores, savePlayerScores } from '../storage/scoreboardState'
 
 type PlayerColor = 'coral' | 'teal' | 'violet' | 'amber'
 type Player = {
@@ -11,20 +12,68 @@ type Player = {
 }
 
 const playerColors: PlayerColor[] = ['coral', 'teal', 'violet', 'amber']
-const players: Player[] = loadPlayerNames().map((name, index) => ({
+const names = loadPlayerNames()
+const savedScores = loadPlayerScores(names)
+const players = ref<Player[]>(names.map((name, index) => ({
   id: `player-${index + 1}`,
   name,
   color: playerColors[index % playerColors.length],
-  scores: [],
-}))
-const pageDescription = `Flip7 Scoreboard. Mitspielende: ${players.map(({ name }) => name).join(', ')}.`
+  scores: savedScores[index],
+})))
+const pageDescription = `Flip7 Scoreboard. Mitspielende: ${players.value.map(({ name }) => name).join(', ')}.`
+const scoreDialog = ref<HTMLDialogElement | null>(null)
+const activePlayerId = ref<string | null>(null)
+const scoreDraft = ref('')
+const dialogError = ref('')
+const activePlayer = computed(() => players.value.find(({ id }) => id === activePlayerId.value) ?? null)
+const hasPositiveScore = computed(() => players.value.some((player) => total(player) > 0))
+const leadingScore = computed(() => Math.max(...players.value.map(total)))
 
 function total(player: Player) {
   return player.scores.reduce((sum, score) => sum + score, 0)
 }
 
-const hasScores = computed(() => players.some((player) => player.scores.length > 0))
-const leadingScore = computed(() => (hasScores.value ? Math.max(...players.map(total)) : -1))
+async function openAddScore(player: Player) {
+  activePlayerId.value = player.id
+  scoreDraft.value = ''
+  dialogError.value = ''
+  await nextTick()
+  scoreDialog.value?.showModal()
+}
+
+function closeScoreDialog() {
+  if (scoreDialog.value?.open) {
+    scoreDialog.value.close()
+  } else {
+    activePlayerId.value = null
+  }
+}
+
+function resetDialogState() {
+  activePlayerId.value = null
+  scoreDraft.value = ''
+  dialogError.value = ''
+}
+
+function addScore() {
+  const player = activePlayer.value
+  const score = Number(scoreDraft.value)
+
+  if (!player || scoreDraft.value === '' || !Number.isFinite(score) || !Number.isInteger(score)) {
+    dialogError.value = 'Bitte gib eine ganze Zahl ein.'
+    return
+  }
+
+  player.scores.push(score)
+  const currentScores = players.value.map(({ scores }) => scores)
+  if (!savePlayerScores(names, currentScores)) {
+    player.scores.pop()
+    dialogError.value = 'Der Punktestand konnte nicht im Browser gespeichert werden.'
+    return
+  }
+
+  scoreDialog.value?.close()
+}
 </script>
 
 <template>
@@ -42,7 +91,7 @@ const leadingScore = computed(() => (hasScores.value ? Math.max(...players.map(t
               class="player-heading"
               :class="`player-heading--${player.color}`"
             >
-              <span v-if="hasScores && total(player) === leadingScore" class="crown" aria-label="Führt">
+              <span v-if="hasPositiveScore && total(player) === leadingScore" class="crown" aria-label="Führt">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m3 8 4.3 3.2L12 4l4.7 7.2L21 8l-1.6 10H4.6L3 8Zm2.2 12h13.6" />
                 </svg>
@@ -68,9 +117,9 @@ const leadingScore = computed(() => (hasScores.value ? Math.max(...players.map(t
                 <button
                   class="add-score"
                   type="button"
-                  disabled
-                  :aria-label="`Punkt für ${player.name} hinzufügen (kommt im nächsten Schritt)`"
-                  title="Kommt im nächsten Schritt"
+                  :aria-label="`Punkt für ${player.name} hinzufügen`"
+                  title="Punkt hinzufügen"
+                  @click="openAddScore(player)"
                 >
                   +
                 </button>
@@ -102,5 +151,33 @@ const leadingScore = computed(() => (hasScores.value ? Math.max(...players.map(t
         Spiel zurücksetzen
       </button>
     </div>
+
+    <dialog
+      ref="scoreDialog"
+      class="score-dialog"
+      aria-labelledby="score-dialog-title"
+      @close="resetDialogState"
+      @cancel.prevent="closeScoreDialog"
+    >
+      <form class="score-dialog-form" @submit.prevent="addScore">
+        <h2 id="score-dialog-title">Punkte für {{ activePlayer?.name }}</h2>
+        <label for="score-value">Punktewert</label>
+        <input
+          id="score-value"
+          v-model="scoreDraft"
+          type="number"
+          step="1"
+          inputmode="numeric"
+          placeholder="z. B. 10"
+          required
+          autofocus
+        />
+        <p v-if="dialogError" class="form-error" role="alert">{{ dialogError }}</p>
+        <div class="score-dialog-actions">
+          <button class="dialog-cancel-button" type="button" @click="closeScoreDialog">Abbrechen</button>
+          <button class="dialog-save-button" type="submit">Eintragen</button>
+        </div>
+      </form>
+    </dialog>
   </main>
 </template>

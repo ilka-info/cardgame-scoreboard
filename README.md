@@ -39,7 +39,7 @@ Die Punkteingabe bleibt flexibel. Die App prüft keine Flip7-Spielregeln und leg
 
 ## Aktueller Stand
 
-Schritt 2 zeigt eine responsive Scoreboard-Oberfläche mit Beispieldaten, angelehnt an `layout-entwurf-v4.png`. Die Plus- und Zurücksetzen-Knöpfe sind in diesem Layoutschritt noch nicht aktiv; ihre Funktionen folgen in späteren Schritten.
+Die Landingpage erfasst mindestens zwei Mitspielende und speichert ihre Namen lokal im Browser. Danach öffnet sich die Route `#/scoreboard` ohne Namen in der URL. Das Scoreboard zeigt ausschließlich diese Personen, mit eigenen Farben und zunächst leeren Punktelisten sowie einer Summe von 0. Die Punkteingabe folgt in Schritt 4.
 
 ## Lokal starten
 
@@ -66,7 +66,11 @@ npm run preview
 
 ## Projektstruktur
 
-- `src/App.vue` – Scoreboard und Beispieldaten
+- `src/App.vue` – Vue-Routen anzeigen
+- `src/router.ts` – Landingpage- und Scoreboard-Routen
+- `src/storage/playerNames.ts` – Namen in `localStorage` speichern und laden
+- `src/views/SetupView.vue` – Eingabe der Mitspielenden-Namen
+- `src/views/ScoreboardView.vue` – Scoreboard mit den gespeicherten Namen
 - `src/main.ts` – Vue-App starten
 - `src/style.css` – Gestaltung und responsive Layout
 - `vite.config.ts` – Vite-Konfiguration
@@ -87,8 +91,8 @@ npm run preview
 
 1. Repository und minimales App-Gerüst einrichten. **Erledigt**
 2. Responsive Oberfläche mit Beispielinhalten erstellen. **Erledigt**
-3. Landingpage zur Eingabe der Mitspielenden-Namen erstellen. Routing zum Scoreboard mit übergeben der eingetragenen Namen. 
-4. Scoreboard dynamisch mit den eingegebenen Namen laden. Funktionaliät des Werte Eintragens und Ergebisberechnung hinzufügen. 
+3. Landingpage zur Eingabe der Mitspielenden-Namen erstellen und Namen an das Scoreboard übergeben. **Erledigt**
+4. Scoreboard dynamisch mit den eingegebenen Namen laden. Funktionaliät des Werte Eintragens und Ergebisberechnung hinzufügen.
 5. Durch anklicken eines Werte der Tabelle (Möglichkeit haben diesen nachträglich zu ändern (Popup-Window))
 6. Zurücksetzen-Funktion mit Bestätigungsdialog (Popup-Window) ergänzen.
 7. GitHub Pages konfigurieren und veröffentlichen.
@@ -103,4 +107,3 @@ npm run preview
 - Zurücksetzen löscht den Spielstand erst nach Bestätigung.
 - Auf schmalen Displays sind alle Spielerspalten vollständig gleichzeitig sichtbar; es gibt kein horizontales Scrollen.
 - Die statische App kann unter einem Repository-Unterpfad auf GitHub Pages laufen.
-

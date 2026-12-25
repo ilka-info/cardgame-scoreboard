@@ -100,5 +100,6 @@ npm run preview
 - Gesamtsummen passen sich bei jeder Änderung automatisch an.
 - Ein Neuladen erhält den Spielstand im selben Browser.
 - Zurücksetzen löscht den Spielstand erst nach Bestätigung.
-- Bedienung und Tabelleninhalt sind auf einem schmalen Handybildschirm verständlich.
+- Auf schmalen Displays sind alle Spielerspalten vollständig gleichzeitig sichtbar; es gibt kein horizontales Scrollen.
 - Die statische App kann unter einem Repository-Unterpfad auf GitHub Pages laufen.
+

@@ -116,13 +116,9 @@ h1 {
   stroke-width: 1.3;
 }
 
-.scoreboard tbody tr {
-  height: 100%;
-}
-
 .scoreboard tbody td {
   width: 25%;
-  height: 100%;
+  height: auto;
   padding: 0;
   border-right: 1px solid #d7dad8;
   border-bottom: 1px solid #d7dad8;

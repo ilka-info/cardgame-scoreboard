@@ -87,10 +87,11 @@ npm run preview
 
 1. Repository und minimales App-Gerüst einrichten. **Erledigt**
 2. Responsive Oberfläche mit Beispielinhalten erstellen. **Erledigt**
-3. Landingpage zur Eingabe der Mitspielenden-Namen erstellen.
-4. Scoreboard dynamisch mit den eingegebenen Namen laden.
-5. Zurücksetzen-Funktion mit Bestätigungsdialog ergänzen.
-6. GitHub Pages konfigurieren und veröffentlichen.
+3. Landingpage zur Eingabe der Mitspielenden-Namen erstellen. Routing zum Scoreboard mit übergeben der eingetragenen Namen. 
+4. Scoreboard dynamisch mit den eingegebenen Namen laden. Funktionaliät des Werte Eintragens und Ergebisberechnung hinzufügen. 
+5. Durch anklicken eines Werte der Tabelle (Möglichkeit haben diesen nachträglich zu ändern (Popup-Window))
+6. Zurücksetzen-Funktion mit Bestätigungsdialog (Popup-Window) ergänzen.
+7. GitHub Pages konfigurieren und veröffentlichen.
 
 ## Vorläufige Abnahmekriterien
 
@@ -100,7 +101,6 @@ npm run preview
 - Gesamtsummen passen sich bei jeder Änderung automatisch an.
 - Ein Neuladen erhält den Spielstand im selben Browser.
 - Zurücksetzen löscht den Spielstand erst nach Bestätigung.
-- Die Seite passt in die sichtbare Höhe und benötigt keine Seiten-Scrollbar.
-- Summen und Zurücksetzen bleiben sichtbar; jede Punkteliste scrollt bei Bedarf unabhängig vertikal.
 - Auf schmalen Displays sind alle Spielerspalten vollständig gleichzeitig sichtbar; es gibt kein horizontales Scrollen.
 - Die statische App kann unter einem Repository-Unterpfad auf GitHub Pages laufen.
+

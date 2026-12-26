@@ -96,8 +96,24 @@ npm run preview
 4. Scoreboard dynamisch mit den eingegebenen Namen laden, Punkte ergänzen und Summen berechnen. **Erledigt**
 5. Punkte durch Anklicken im Dialog nachträglich ändern. **Erledigt**
 6. Zurücksetzen-Dialog mit Option für dieselben oder angepasste Mitspielende ergänzen. **Erledigt**
-7. GitHub Pages konfigurieren und veröffentlichen.
+7. GitHub Pages konfigurieren und veröffentlichen. Deployment-Workflow eingerichtet; GitHub-Pages-Quelle einmalig auf „GitHub Actions“ setzen.
 
+## Veröffentlichung mit GitHub Pages
+
+Der Workflow in `.github/workflows/deploy.yml` baut die App bei jedem Push auf `main` und veröffentlicht das Ergebnis automatisch. Für das Repository `ilka-info/cardgame-scoreboard` ist der erwartete Seitenpfad `https://ilka-info.github.io/cardgame-scoreboard/`.
+
+Einmalige Einstellung auf GitHub:
+
+1. Im Repository **Settings → Pages** öffnen.
+2. Unter **Build and deployment** bei **Source** `GitHub Actions` auswählen.
+3. Danach löst ein Push auf `main` die Veröffentlichung aus. Den Lauf und die Seitenadresse findest du unter **Actions** beziehungsweise **Settings → Pages**.
+
+Zum lokalen Prüfen des Produktions-Builds:
+
+```powershell
+npm run build
+npm run preview
+```
 ## Ergänzende Arbeitsschritte über den MVP hinaus
 1. Pop-up Window für den Gewinner: Hovern über die Überschrift und Spieler hat über 200 Punkte und am meisten Punkte. Erscheint ein Pop-up mit "Herzlichen Glückwunsch [Name]". Du hast allen Gemeinheiten getrotzt und dich zum/zur Sieger*in gekrönt!" Zusätzlich soll ein KOnfetti-Effekt ausgelöst werden.
 2.

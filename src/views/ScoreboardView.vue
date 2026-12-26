@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, ref, type ComponentPublicInstance } from 'vue'
 import { useRouter } from 'vue-router'
 import { loadPlayerNames } from '../storage/playerNames'
 import { clearPlayerScores, loadPlayerScores, savePlayerScores } from '../storage/scoreboardState'
@@ -32,6 +32,9 @@ const players = ref<Player[]>(names.map((name, index) => ({
   color: playerColors[index % playerColors.length],
   scores: savedScores[index],
 })))
+// Referenzen auf die einzelnen Scrollbereiche erlauben es, nach neuen Punkten
+// nur die betroffene Spielerliste ans Ende zu bewegen.
+const scoreLists = new Map<string, HTMLUListElement>()
 const pageDescription = `CardGame Scoreboard. Mitspielende: ${players.value.map(({ name }) => name).join(', ')}.`
 const scoreDialog = ref<HTMLDialogElement | null>(null)
 const resetDialog = ref<HTMLDialogElement | null>(null)
@@ -58,6 +61,14 @@ const winningPlayers = computed(() => {
 
 function total(player: Player) {
   return player.scores.reduce((sum, score) => sum + score, 0)
+}
+
+function setScoreListRef(playerId: string, element: Element | ComponentPublicInstance | null) {
+  if (element instanceof HTMLUListElement) {
+    scoreLists.set(playerId, element)
+  } else {
+    scoreLists.delete(playerId)
+  }
 }
 
 async function showWinnerCelebration() {
@@ -95,7 +106,7 @@ function resetScoreDialogState() {
   dialogError.value = ''
 }
 
-function saveScore() {
+async function saveScore() {
   // Nur ganze Zahlen sind als Punktewerte erlaubt.
   const player = activePlayer.value
   const score = Number(scoreDraft.value)
@@ -129,6 +140,14 @@ function saveScore() {
   }
 
   scoreDialog.value?.close()
+  if (scoreIndex === null) {
+    // Nach dem Rendern steht der neue Eintrag im DOM und kann sichtbar gemacht werden.
+    await nextTick()
+    const scoreList = scoreLists.get(player.id)
+    if (scoreList) {
+      scoreList.scrollTop = scoreList.scrollHeight
+    }
+  }
 }
 
 async function openResetDialog() {
@@ -204,7 +223,11 @@ function adjustPlayers() {
           <tr>
             <td v-for="player in players" :key="player.id">
               <div class="score-cell">
-                <ul class="score-list" :aria-label="`Punkte von ${player.name}`">
+                <ul
+                  :ref="(element) => setScoreListRef(player.id, element)"
+                  class="score-list"
+                  :aria-label="`Punkte von ${player.name}`"
+                >
                   <li v-for="(score, index) in player.scores" :key="`${player.id}-${index}`">
                     <button
                       class="score-chip"

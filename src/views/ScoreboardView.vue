@@ -15,6 +15,14 @@ type Player = {
 const router = useRouter()
 // Die Farben werden zyklisch vergeben, falls mehr als vier Personen mitspielen.
 const playerColors: PlayerColor[] = ['coral', 'teal', 'violet', 'amber']
+const confettiColors = ['#ef5c70', '#22b7a7', '#925de0', '#f7ae24', '#f07b35', '#55a7e8']
+const confettiPieces = Array.from({ length: 34 }, (_, index) => ({
+  color: confettiColors[index % confettiColors.length],
+  left: `${(index * 37) % 101}%`,
+  delay: `${(index % 8) * 55}ms`,
+  duration: `${1900 + (index % 5) * 130}ms`,
+  rotation: `${(index * 79) % 720 - 360}deg`,
+}))
 const names = loadPlayerNames()
 // Spieler und Punktelisten werden beim Öffnen mit dem gespeicherten Browserstand aufgebaut.
 const savedScores = loadPlayerScores(names)
@@ -27,6 +35,7 @@ const players = ref<Player[]>(names.map((name, index) => ({
 const pageDescription = `CardGame Scoreboard. Mitspielende: ${players.value.map(({ name }) => name).join(', ')}.`
 const scoreDialog = ref<HTMLDialogElement | null>(null)
 const resetDialog = ref<HTMLDialogElement | null>(null)
+const winnerDialog = ref<HTMLDialogElement | null>(null)
 const activePlayerId = ref<string | null>(null)
 // null bedeutet: neuen Punkt anlegen; andernfalls wird der entsprechende Eintrag bearbeitet.
 const activeScoreIndex = ref<number | null>(null)
@@ -42,9 +51,23 @@ const scoreDialogTitle = computed(() => {
 })
 const hasPositiveScore = computed(() => players.value.some((player) => total(player) > 0))
 const leadingScore = computed(() => Math.max(...players.value.map(total)))
+const winningPlayers = computed(() => {
+  if (leadingScore.value <= 200) return []
+  return players.value.filter((player) => total(player) === leadingScore.value)
+})
 
 function total(player: Player) {
   return player.scores.reduce((sum, score) => sum + score, 0)
+}
+
+async function showWinnerCelebration() {
+  if (winningPlayers.value.length === 0 || winnerDialog.value?.open) return
+  await nextTick()
+  winnerDialog.value?.showModal()
+}
+
+function closeWinnerCelebration() {
+  winnerDialog.value?.close()
 }
 
 async function openScoreDialog(player: Player, scoreIndex: number | null = null) {
@@ -144,7 +167,18 @@ function adjustPlayers() {
 
 <template>
   <main class="page-shell" :aria-label="pageDescription">
-    <h1><!-- Hauptüberschrift des Scoreboards und Einstieg in die Gewinner-Feier. -->CardGame Scoreboard</h1>
+    <h1
+      class="scoreboard-title"
+      :class="{ 'scoreboard-title--winner': winningPlayers.length > 0 }"
+      tabindex="0"
+      @mouseenter="showWinnerCelebration"
+      @click="showWinnerCelebration"
+      @keydown.enter.prevent="showWinnerCelebration"
+      @keydown.space.prevent="showWinnerCelebration"
+    >
+      <!-- Hauptüberschrift des Scoreboards und Einstieg in die Gewinner-Feier. -->
+      CardGame Scoreboard
+    </h1>
 
     <div class="table-scroll" role="region" aria-label="Scoreboard" tabindex="0">
       <table class="scoreboard">
@@ -274,6 +308,40 @@ function adjustPlayers() {
         <p v-if="resetError" class="form-error" role="alert">{{ resetError }}</p>
         <div class="score-dialog-actions">
           <button class="dialog-cancel-button" type="button" @click="closeResetDialog">Abbrechen</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog
+      ref="winnerDialog"
+      class="score-dialog winner-dialog"
+      aria-labelledby="winner-dialog-title"
+      @cancel.prevent="closeWinnerCelebration"
+    >
+      <div class="confetti" aria-hidden="true">
+        <span
+          v-for="(piece, index) in confettiPieces"
+          :key="index"
+          class="confetti-piece"
+          :style="{
+            left: piece.left,
+            backgroundColor: piece.color,
+            animationDelay: piece.delay,
+            animationDuration: piece.duration,
+            '--confetti-rotation': piece.rotation,
+          }"
+        />
+      </div>
+      <div class="score-dialog-form winner-dialog-content">
+        <h2 id="winner-dialog-title">Herzlichen Glückwunsch {{ winningPlayers.map(({ name }) => name).join(' und ') }}!</h2>
+        <p v-if="winningPlayers.length === 1">
+          Du hast allen Gemeinheiten getrotzt und dich zum/zur Sieger*in gekrönt!
+        </p>
+        <p v-else>
+          Ihr habt allen Gemeinheiten getrotzt und euch zu Sieger*innen gekrönt!
+        </p>
+        <div class="score-dialog-actions">
+          <button class="dialog-save-button" type="button" @click="closeWinnerCelebration">Weiter spielen</button>
         </div>
       </div>
     </dialog>

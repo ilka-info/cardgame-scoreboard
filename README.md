@@ -39,7 +39,7 @@ Die Punkteingabe bleibt flexibel. Die App legt keine spezielle Wertung fest. Es 
 
 ## Aktueller Stand
 
-Das Scoreboard lädt die in `localStorage` gespeicherten Mitspielenden. Einzelne Punkte lassen sich über „+“ ergänzen und durch Anklicken eines Punktelabels ändern. Summen aktualisieren sich sofort; Namen und Punktelisten bleiben nach einem Neuladen erhalten. „Spiel zurücksetzen“ bietet an, nur Punkte zu löschen oder zur Landingpage mit vorausgefüllten Namen zu wechseln. Beim Start eines neuen Spiels werden die vorherigen Punktelisten geleert.
+Das Scoreboard lädt die in `localStorage` gespeicherten Mitspielenden. Einzelne Punkte lassen sich über „+“ ergänzen und durch Anklicken eines Punktelabels ändern. Summen aktualisieren sich sofort; Namen und Punktelisten bleiben nach einem Neuladen erhalten. „Spiel zurücksetzen“ bietet an, nur Punkte zu löschen oder zur Landingpage mit vorausgefüllten Namen zu wechseln. Beim Start eines neuen Spiels werden die vorherigen Punktelisten geleert. Wenn jemand mehr als 200 Punkte erreicht und führt, lässt sich über die Überschrift ein Glückwunsch-Popup mit Konfetti öffnen.
 
 ## Lokal starten
 
@@ -115,7 +115,7 @@ npm run build
 npm run preview
 ```
 ## Ergänzende Arbeitsschritte über den MVP hinaus
-1. Pop-up Window für den Gewinner: Hovern über die Überschrift und Spieler hat über 200 Punkte und am meisten Punkte. Erscheint ein Pop-up mit "Herzlichen Glückwunsch [Name]". Du hast allen Gemeinheiten getrotzt und dich zum/zur Sieger*in gekrönt!" Zusätzlich soll ein KOnfetti-Effekt ausgelöst werden.
+1. Pop-up Window für den Gewinner: Hovern über die Überschrift und Spieler hat über 200 Punkte und am meisten Punkte. Erscheint ein Pop-up mit "Herzlichen Glückwunsch [Name]". Du hast allen Gemeinheiten getrotzt und dich zum/zur Sieger*in gekrönt!" Zusätzlich soll ein Konfetti-Effekt ausgelöst werden. **Erledigt**
 2.
 
 ## Vorläufige Abnahmekriterien

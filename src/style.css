@@ -53,6 +53,16 @@ h1 {
   line-height: 1.15;
 }
 
+.scoreboard-title--winner {
+  cursor: pointer;
+}
+
+.scoreboard-title:focus-visible {
+  outline: 3px solid rgb(34 183 167 / 45%);
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
 .table-scroll {
   /* Die Tabelle füllt den verfügbaren Raum zwischen Titel und Aktionen aus. */
   min-height: 0;
@@ -524,6 +534,71 @@ h1 {
 
 .score-dialog::backdrop {
   background: rgb(18 28 21 / 42%);
+}
+
+.winner-dialog {
+  position: relative;
+  width: min(calc(100vw - 32px), 440px);
+  overflow: hidden;
+}
+
+.winner-dialog-content {
+  position: relative;
+  z-index: 1;
+  min-width: 100%;
+  text-align: center;
+}
+
+.winner-dialog-content h2 {
+  color: #205b37;
+}
+
+.winner-dialog-content p {
+  margin: 0;
+  color: #34473b;
+  line-height: 1.5;
+}
+
+.winner-dialog-content .score-dialog-actions {
+  justify-content: center;
+}
+
+.confetti {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -14px;
+  width: 9px;
+  height: 15px;
+  border-radius: 2px;
+  animation-name: confetti-fall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: both;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-12px) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(300px) rotate(var(--confetti-rotation));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti-piece {
+    animation: none;
+    opacity: 0.8;
+  }
 }
 
 .score-dialog-form {

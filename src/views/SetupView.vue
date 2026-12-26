@@ -53,7 +53,7 @@ function startGame() {
 
 <template>
   <main class="page-shell setup-page">
-    <h1>Flip7 Scoreboard</h1>
+    <h1>CardGame Scoreboard</h1>
 
     <div class="setup-content">
       <section class="setup-card" aria-labelledby="setup-title">

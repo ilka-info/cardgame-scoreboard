@@ -22,7 +22,7 @@ const players = ref<Player[]>(names.map((name, index) => ({
   color: playerColors[index % playerColors.length],
   scores: savedScores[index],
 })))
-const pageDescription = `Flip7 Scoreboard. Mitspielende: ${players.value.map(({ name }) => name).join(', ')}.`
+const pageDescription = `CardGame Scoreboard. Mitspielende: ${players.value.map(({ name }) => name).join(', ')}.`
 const scoreDialog = ref<HTMLDialogElement | null>(null)
 const resetDialog = ref<HTMLDialogElement | null>(null)
 const activePlayerId = ref<string | null>(null)
@@ -136,7 +136,7 @@ function adjustPlayers() {
 
 <template>
   <main class="page-shell" :aria-label="pageDescription">
-    <h1>Flip7 Scoreboard</h1>
+    <h1>CardGame Scoreboard</h1>
 
     <div class="table-scroll" role="region" aria-label="Scoreboard" tabindex="0">
       <table class="scoreboard">

@@ -1,4 +1,5 @@
-const PLAYER_NAMES_KEY = 'flip7-player-names'
+const PLAYER_NAMES_KEY = 'cardgame-player-names'
+const LEGACY_PLAYER_NAMES_KEY = 'flip7-player-names'
 
 export function savePlayerNames(names: string[]): boolean {
   const cleanedNames = names.map((name) => name.trim()).filter(Boolean)
@@ -13,7 +14,13 @@ export function savePlayerNames(names: string[]): boolean {
 
 export function loadPlayerNames(): string[] {
   try {
-    const storedNames: unknown = JSON.parse(window.localStorage.getItem(PLAYER_NAMES_KEY) ?? 'null')
+    const currentNames = window.localStorage.getItem(PLAYER_NAMES_KEY)
+    const legacyNames = !currentNames ? window.localStorage.getItem(LEGACY_PLAYER_NAMES_KEY) : null
+    const storedNames: unknown = JSON.parse(currentNames ?? legacyNames ?? 'null')
+    if (legacyNames) {
+      window.localStorage.setItem(PLAYER_NAMES_KEY, legacyNames)
+      window.localStorage.removeItem(LEGACY_PLAYER_NAMES_KEY)
+    }
     if (!Array.isArray(storedNames)) return []
 
     return storedNames

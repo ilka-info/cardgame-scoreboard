@@ -1,6 +1,6 @@
-# Flip7 Scoreboard
+# CardGame Scoreboard
 
-Ein kleines, responsives Scoreboard für Flip7. Die App soll beim gemeinsamen Spielen auf dem Handy schnell zu bedienen sein und ohne Anmeldung funktionieren.
+Ein kleines, responsives Scoreboard für CardGame. Die App soll beim gemeinsamen Spielen auf dem Handy schnell zu bedienen sein und ohne Anmeldung funktionieren.
 
 ## Ziel
 
@@ -19,7 +19,7 @@ Mitspielerinnen und Mitspieler eintragen, für jede Person unabhängig Punkte er
 - Auf Mobiltelefonen und Desktop gut lesbar und bedienbar sein
 - Auf GitHub Pages als statische Website veröffentlichbar sein
 
-Die Punkteingabe bleibt flexibel. Die App prüft keine Flip7-Spielregeln und legt keine spezielle Wertung fest. Es gibt keine Runden-Spalte; jeder eingetragene Wert wird direkt in der Punkteliste der Person ergänzt.
+Die Punkteingabe bleibt flexibel. Die App legt keine spezielle Wertung fest. Es gibt keine Runden-Spalte; jeder eingetragene Wert wird direkt in der Punkteliste der Person ergänzt.
 
 ## Nicht Teil des ersten MVP
 

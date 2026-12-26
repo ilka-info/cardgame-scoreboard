@@ -1,4 +1,5 @@
-const SCOREBOARD_STATE_KEY = 'flip7-scoreboard-state'
+const SCOREBOARD_STATE_KEY = 'cardgame-scoreboard-state'
+const LEGACY_SCOREBOARD_STATE_KEY = 'flip7-scoreboard-state'
 
 type StoredScoreboard = {
   names: string[]
@@ -7,7 +8,13 @@ type StoredScoreboard = {
 
 export function loadPlayerScores(names: string[]): number[][] {
   try {
-    const stored: unknown = JSON.parse(window.localStorage.getItem(SCOREBOARD_STATE_KEY) ?? 'null')
+    const currentState = window.localStorage.getItem(SCOREBOARD_STATE_KEY)
+    const legacyState = !currentState ? window.localStorage.getItem(LEGACY_SCOREBOARD_STATE_KEY) : null
+    const stored: unknown = JSON.parse(currentState ?? legacyState ?? 'null')
+    if (legacyState) {
+      window.localStorage.setItem(SCOREBOARD_STATE_KEY, legacyState)
+      window.localStorage.removeItem(LEGACY_SCOREBOARD_STATE_KEY)
+    }
     if (!stored || typeof stored !== 'object' || !('names' in stored) || !('scores' in stored)) {
       return names.map(() => [])
     }

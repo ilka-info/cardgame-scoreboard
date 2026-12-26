@@ -1,6 +1,8 @@
 const PLAYER_NAMES_KEY = 'cardgame-player-names'
+// Alte Schlüssel werden einmalig übernommen, damit bestehende Browserdaten erhalten bleiben.
 const LEGACY_PLAYER_NAMES_KEY = 'flip7-player-names'
 
+// Speichert nur bereinigte, nicht leere Namen.
 export function savePlayerNames(names: string[]): boolean {
   const cleanedNames = names.map((name) => name.trim()).filter(Boolean)
 
@@ -12,6 +14,7 @@ export function savePlayerNames(names: string[]): boolean {
   }
 }
 
+// Liest Namen aus dem Browser und migriert dabei gegebenenfalls den früheren Speicherschlüssel.
 export function loadPlayerNames(): string[] {
   try {
     const currentNames = window.localStorage.getItem(PLAYER_NAMES_KEY)

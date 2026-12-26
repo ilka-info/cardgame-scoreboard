@@ -10,6 +10,7 @@ type PlayerEntry = {
 }
 
 const router = useRouter()
+// Ein Reset mit geänderten Mitspielenden landet hier mit den zuletzt gespeicherten Namen.
 const savedNames = loadPlayerNames()
 const initialNames = savedNames.length >= 2 ? savedNames : ['', '']
 const players = ref<PlayerEntry[]>(initialNames.map((name, index) => ({ id: index + 1, name })))
@@ -19,18 +20,21 @@ const canStart = computed(() => validNames.value.length >= 2)
 const errorMessage = ref('')
 
 function addPlayer() {
+  // IDs bleiben stabil, auch wenn ein Feld entfernt und später ein neues ergänzt wird.
   players.value.push({ id: nextId, name: '' })
   nextId += 1
   errorMessage.value = ''
 }
 
 function removePlayer(id: number) {
+  // Mindestens zwei Eingabefelder müssen für eine Runde vorhanden bleiben.
   if (players.value.length <= 2) return
   players.value = players.value.filter((player) => player.id !== id)
   errorMessage.value = ''
 }
 
 function startGame() {
+  // Leere Eingaben werden entfernt; gestartet wird nur mit mindestens zwei Namen.
   const names = validNames.value
   if (names.length < 2) {
     errorMessage.value = 'Trage mindestens zwei Namen ein.'

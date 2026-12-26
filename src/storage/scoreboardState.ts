@@ -1,11 +1,14 @@
 const SCOREBOARD_STATE_KEY = 'cardgame-scoreboard-state'
+// Der alte Schlüssel wird nur für die Migration eines vorhandenen Spielstands benötigt.
 const LEGACY_SCOREBOARD_STATE_KEY = 'flip7-scoreboard-state'
 
+// Namen und Punktelisten werden gemeinsam gespeichert, damit Werte nicht bei anderen Namen erscheinen.
 type StoredScoreboard = {
   names: string[]
   scores: number[][]
 }
 
+// Gibt leere Listen zurück, wenn kein gültiger Stand zu diesen Namen gespeichert ist.
 export function loadPlayerScores(names: string[]): number[][] {
   try {
     const currentState = window.localStorage.getItem(SCOREBOARD_STATE_KEY)
@@ -37,6 +40,7 @@ export function loadPlayerScores(names: string[]): number[][] {
   }
 }
 
+// Schreibt den aktuellen Punktestand kompakt als JSON in den Browser.
 export function savePlayerScores(names: string[], scores: number[][]): boolean {
   try {
     window.localStorage.setItem(SCOREBOARD_STATE_KEY, JSON.stringify({ names, scores }))
@@ -46,6 +50,7 @@ export function savePlayerScores(names: string[], scores: number[][]): boolean {
   }
 }
 
+// Entfernt nur den Punktestand; die separat gespeicherten Spielernamen bleiben erhalten.
 export function clearPlayerScores(): boolean {
   try {
     window.localStorage.removeItem(SCOREBOARD_STATE_KEY)

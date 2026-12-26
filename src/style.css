@@ -1,4 +1,5 @@
 :root {
+  /* Einheitliche Grundfarben und Systemschrift für die gesamte Oberfläche. */
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #17231d;
   background: #fff;
@@ -21,6 +22,7 @@ body,
 }
 
 body {
+  /* Das Layout bleibt im Viewport; lange Listen scrollen in ihren Spieler-Spalten. */
   margin: 0;
   overflow: hidden;
 }
@@ -30,6 +32,7 @@ button {
 }
 
 .page-shell {
+  /* Die App-Seiten belegen genau den sichtbaren Bereich ohne äußeren Scrollbalken. */
   display: flex;
   width: min(100% - 40px, 1180px);
   height: 100vh;
@@ -51,6 +54,7 @@ h1 {
 }
 
 .table-scroll {
+  /* Die Tabelle füllt den verfügbaren Raum zwischen Titel und Aktionen aus. */
   min-height: 0;
   flex: 1 1 auto;
   overflow: hidden;
@@ -70,6 +74,7 @@ h1 {
 }
 
 .player-heading {
+  /* Alle Spalten teilen sich die Tabellenbreite, Namen bleiben mittig ausgerichtet. */
   height: 62px;
   padding: 10px 12px;
   border-right: 1px solid rgb(255 255 255 / 30%);
@@ -130,6 +135,7 @@ h1 {
 }
 
 .score-cell {
+  /* Jeder Spieler erhält einen eigenen Bereich für seine vertikale Punkteliste. */
   display: flex;
   width: 100%;
   height: 100%;
@@ -141,6 +147,7 @@ h1 {
 }
 
 .score-list {
+  /* Nur diese Liste scrollt, während Summe und Tabellenkopf stehen bleiben. */
   display: flex;
   width: 100%;
   min-height: 0;
@@ -158,6 +165,7 @@ h1 {
 }
 
 .score-chip {
+  /* Einzelwerte sind Buttons, damit sie später direkt bearbeitet werden können. */
   display: grid;
   min-width: 76px;
   min-height: 44px;
@@ -223,6 +231,7 @@ h1 {
 }
 
 .player-total {
+  /* Die Summe ist im Tabellenfuß fest verankert und farblich dem Spieler zugeordnet. */
   height: 72px;
   border-right: 1px solid #fff;
   color: #17231d;
@@ -343,6 +352,7 @@ h1 {
   }
 }
 .setup-content {
+  /* Die Namenseingabe bleibt zentriert und in einer gut lesbaren Kartenbreite. */
   display: flex;
   min-height: 0;
   flex: 1 1 auto;
@@ -502,6 +512,7 @@ h1 {
   }
 }
 .score-dialog {
+  /* Gemeinsame Basis für Punkte-, Reset- und Gewinnerdialog. */
   width: min(calc(100vw - 32px), 420px);
   padding: 0;
   border: 1px solid #d6d9d7;

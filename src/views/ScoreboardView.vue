@@ -13,8 +13,10 @@ type Player = {
 }
 
 const router = useRouter()
+// Die Farben werden zyklisch vergeben, falls mehr als vier Personen mitspielen.
 const playerColors: PlayerColor[] = ['coral', 'teal', 'violet', 'amber']
 const names = loadPlayerNames()
+// Spieler und Punktelisten werden beim Öffnen mit dem gespeicherten Browserstand aufgebaut.
 const savedScores = loadPlayerScores(names)
 const players = ref<Player[]>(names.map((name, index) => ({
   id: `player-${index + 1}`,
@@ -26,6 +28,7 @@ const pageDescription = `CardGame Scoreboard. Mitspielende: ${players.value.map(
 const scoreDialog = ref<HTMLDialogElement | null>(null)
 const resetDialog = ref<HTMLDialogElement | null>(null)
 const activePlayerId = ref<string | null>(null)
+// null bedeutet: neuen Punkt anlegen; andernfalls wird der entsprechende Eintrag bearbeitet.
 const activeScoreIndex = ref<number | null>(null)
 const scoreDraft = ref('')
 const dialogError = ref('')
@@ -45,6 +48,7 @@ function total(player: Player) {
 }
 
 async function openScoreDialog(player: Player, scoreIndex: number | null = null) {
+  // Beim Bearbeiten wird der vorhandene Wert vor dem Öffnen ins Formular gesetzt.
   activePlayerId.value = player.id
   activeScoreIndex.value = scoreIndex
   scoreDraft.value = scoreIndex === null ? '' : String(player.scores[scoreIndex])
@@ -69,6 +73,7 @@ function resetScoreDialogState() {
 }
 
 function saveScore() {
+  // Nur ganze Zahlen sind als Punktewerte erlaubt.
   const player = activePlayer.value
   const score = Number(scoreDraft.value)
   const scoreIndex = activeScoreIndex.value
@@ -89,6 +94,7 @@ function saveScore() {
   }
 
   const currentScores = players.value.map(({ scores }) => scores)
+  // Bei Speicherfehlern wird auch der sichtbare Wert auf den vorherigen Stand zurückgesetzt.
   if (!savePlayerScores(names, currentScores)) {
     if (scoreIndex === null) {
       player.scores.pop()
@@ -117,6 +123,7 @@ function closeResetDialog() {
 }
 
 function clearScoresForSamePlayers() {
+  // Die Namen bleiben erhalten; nur die Punktelisten und Summen werden geleert.
   if (!clearPlayerScores()) {
     resetError.value = 'Der Punktestand konnte nicht im Browser gelöscht werden.'
     return
@@ -129,6 +136,7 @@ function clearScoresForSamePlayers() {
 }
 
 function adjustPlayers() {
+  // Die Landingpage liest die vorhandenen Namen und erlaubt dort deren Anpassung.
   closeResetDialog()
   void router.push({ name: 'setup' })
 }
@@ -136,7 +144,7 @@ function adjustPlayers() {
 
 <template>
   <main class="page-shell" :aria-label="pageDescription">
-    <h1>CardGame Scoreboard</h1>
+    <h1><!-- Hauptüberschrift des Scoreboards und Einstieg in die Gewinner-Feier. -->CardGame Scoreboard</h1>
 
     <div class="table-scroll" role="region" aria-label="Scoreboard" tabindex="0">
       <table class="scoreboard">

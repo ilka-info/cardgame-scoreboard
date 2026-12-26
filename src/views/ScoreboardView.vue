@@ -181,7 +181,7 @@ function adjustPlayers() {
     </h1>
 
     <div class="table-scroll" role="region" aria-label="Scoreboard" tabindex="0">
-      <table class="scoreboard">
+      <table class="scoreboard" :style="{ '--player-count': players.length }">
         <thead>
           <tr>
             <th
